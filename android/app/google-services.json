@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "158796779383",
+    "project_id": "scoretable-fa183",
+    "storage_bucket": "scoretable-fa183.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158796779383:android:d2c71f08411a316daf1b72",
+        "android_client_info": {
+          "package_name": "fi.jurelo.score_table"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAAH-2sGXqgq4dclieHxCY3EX_UCvin13Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

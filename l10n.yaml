@@ -1,0 +1,6 @@
+arb-dir: lib/src/l10n
+output-dir: lib/src/generated/i18n
+template-arb-file: en.arb
+output-localization-file: intl_strings.dart
+output-class: IntlStrings
+nullable-getter: false
