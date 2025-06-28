@@ -1,4 +1,50 @@
 {
   "@@locale": "en",
-  "appName": "Score table"
+  "appName": "Score table",
+  "homeTitle": "Matches",
+  "currentMatch": "Current Match",
+  "noCurrentMatch": "No current match",
+  "recentMatches": "Recent Matches",
+  "noRecentMatches": "No recent matches",
+  "versus": "{team1} vs. {team2}",
+  "@versus": {
+    "placeholders": {
+      "team1": {
+        "type": "String"
+    },
+      "team2": {
+        "type": "String"
+      }
+    }
+  },
+  "matchDate": "{date}",
+  "@matchDate": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMM d, yyyy - HH:mm",
+        "isCustomDateFormat": true
+      }
+    }
+  },
+  "startNewMatchButton": "Start New Match",
+  "errorOccurred": "An error occurred",
+  "tryAgain": "Try again",
+  "newMatchTitle": "New Match",
+  "newMatchSportTitle": "Sport",
+  "newMatchTypeTitle": "Type",
+  "newMatchPlayers": "Players",
+  "newMatchStartMatchButton": "Start Match",
+  "padel": "Padel",
+  "tennis": "Tennis",
+  "badminton": "Badminton",
+  "singles": "Singles",
+  "doubles": "Doubles",
+  "team1": "Team 1",
+  "team2": "Team 2",
+  "player1": "Player 1",
+  "player2": "Player 2",
+  "player3": "Player 3",
+  "player4": "Player 4",
+  "newMatchBackendError": "An error occurred while creating the match. Please try again later."
 }

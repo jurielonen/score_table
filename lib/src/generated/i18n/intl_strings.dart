@@ -98,6 +98,168 @@ abstract class IntlStrings {
   /// In en, this message translates to:
   /// **'Score table'**
   String get appName;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches'**
+  String get homeTitle;
+
+  /// No description provided for @currentMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Match'**
+  String get currentMatch;
+
+  /// No description provided for @noCurrentMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No current match'**
+  String get noCurrentMatch;
+
+  /// No description provided for @recentMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Matches'**
+  String get recentMatches;
+
+  /// No description provided for @noRecentMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent matches'**
+  String get noRecentMatches;
+
+  /// No description provided for @versus.
+  ///
+  /// In en, this message translates to:
+  /// **'{team1} vs. {team2}'**
+  String versus(String team1, String team2);
+
+  /// No description provided for @matchDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String matchDate(DateTime date);
+
+  /// No description provided for @startNewMatchButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start New Match'**
+  String get startNewMatchButton;
+
+  /// No description provided for @errorOccurred.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred'**
+  String get errorOccurred;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @newMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Match'**
+  String get newMatchTitle;
+
+  /// No description provided for @newMatchSportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get newMatchSportTitle;
+
+  /// No description provided for @newMatchTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get newMatchTypeTitle;
+
+  /// No description provided for @newMatchPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Players'**
+  String get newMatchPlayers;
+
+  /// No description provided for @newMatchStartMatchButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Match'**
+  String get newMatchStartMatchButton;
+
+  /// No description provided for @padel.
+  ///
+  /// In en, this message translates to:
+  /// **'Padel'**
+  String get padel;
+
+  /// No description provided for @tennis.
+  ///
+  /// In en, this message translates to:
+  /// **'Tennis'**
+  String get tennis;
+
+  /// No description provided for @badminton.
+  ///
+  /// In en, this message translates to:
+  /// **'Badminton'**
+  String get badminton;
+
+  /// No description provided for @singles.
+  ///
+  /// In en, this message translates to:
+  /// **'Singles'**
+  String get singles;
+
+  /// No description provided for @doubles.
+  ///
+  /// In en, this message translates to:
+  /// **'Doubles'**
+  String get doubles;
+
+  /// No description provided for @team1.
+  ///
+  /// In en, this message translates to:
+  /// **'Team 1'**
+  String get team1;
+
+  /// No description provided for @team2.
+  ///
+  /// In en, this message translates to:
+  /// **'Team 2'**
+  String get team2;
+
+  /// No description provided for @player1.
+  ///
+  /// In en, this message translates to:
+  /// **'Player 1'**
+  String get player1;
+
+  /// No description provided for @player2.
+  ///
+  /// In en, this message translates to:
+  /// **'Player 2'**
+  String get player2;
+
+  /// No description provided for @player3.
+  ///
+  /// In en, this message translates to:
+  /// **'Player 3'**
+  String get player3;
+
+  /// No description provided for @player4.
+  ///
+  /// In en, this message translates to:
+  /// **'Player 4'**
+  String get player4;
+
+  /// No description provided for @newMatchBackendError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while creating the match. Please try again later.'**
+  String get newMatchBackendError;
 }
 
 class _IntlStringsDelegate extends LocalizationsDelegate<IntlStrings> {

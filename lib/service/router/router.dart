@@ -1,18 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../feature/home/home_screen.dart';
+import '../../feature/home/presentation/home_screen.dart';
+import '../../feature/new_match/presentation/new_match_screen.dart';
 
 part 'router.g.dart';
 
-@TypedGoRoute<HomeScreenRoute>(path: HomeScreenRoute.path, routes: [])
+@TypedGoRoute<HomeScreenRoute>(
+    path: HomeScreenRoute.path,
+    name: HomeScreenRoute.name,
+    routes: [
+      TypedGoRoute<NewMatchScreenRoute>(
+        path: NewMatchScreenRoute.path,
+        name: NewMatchScreenRoute.name,
+      )
+    ])
 @immutable
 class HomeScreenRoute extends GoRouteData {
   static const String path = '/';
+  static const String name = 'HOME';
   const HomeScreenRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const HomeScreen();
+  }
+}
+
+@immutable
+class NewMatchScreenRoute extends GoRouteData {
+  static const String path = '/new-match';
+  static const String name = 'NEW-MATCH';
+  const NewMatchScreenRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const NewMatchScreen();
   }
 }
