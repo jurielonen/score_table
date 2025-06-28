@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'firebase_options.dart';
 import 'service/router/router.dart';
 import 'src/generated/i18n/intl_strings.dart';
+import 'theme/app_color.dart';
+import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,9 +45,9 @@ class MyApp extends ConsumerWidget {
       onGenerateTitle: (context) => IntlStrings.of(context).appName,
       localizationsDelegates: IntlStrings.localizationsDelegates,
       supportedLocales: IntlStrings.supportedLocales,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.greenAccent),
-        useMaterial3: true,
+      theme: AppTheme.theme(),
+      darkTheme: AppTheme.theme(
+        colorScheme: AppColor.darkScheme,
       ),
     );
   }
