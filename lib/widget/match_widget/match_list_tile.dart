@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../model/match_score.dart';
-import '../src/generated/i18n/intl_strings.dart';
+import '../../model/match_score.dart';
+import '../../service/router/router.dart';
+import '../../src/generated/i18n/intl_strings.dart';
 
 class MatchListTile extends StatelessWidget {
   final MatchScore match;
@@ -33,7 +34,7 @@ class MatchListTile extends StatelessWidget {
         match.getScoreSummary(),
         style: textTheme.bodyMedium,
       ),
-      onTap: () {},
+      onTap: () => MatchScreenRoute(matchId: match.id).go(context),
     );
   }
 }

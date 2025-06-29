@@ -6,7 +6,7 @@ import '../../../extension/async_value_extension.dart';
 import '../../../model/match_score.dart';
 import '../../../service/router/router.dart';
 import '../../../src/generated/i18n/intl_strings.dart';
-import '../../../widget/match_list_tile.dart';
+import '../../../widget/match_widget/match_list_tile.dart';
 import '../../../widget/sliver_helpers.dart';
 import '../data/matches_provider.dart';
 

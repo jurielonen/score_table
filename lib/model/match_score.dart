@@ -94,6 +94,10 @@ abstract class MatchScore with _$MatchScore {
     return currentSet?.currentGame;
   }
 
+  String get setScores {
+    return '${sets.where((set) => set.status.isTeam1).length} - ${sets.where((set) => set.status.isTeam2).length}';
+  }
+
   /// Returns the score summary as a string (e.g. "6-4, 3-6, 7-6")
   String getScoreSummary() {
     return sets.map((set) => '${set.team1Games}-${set.team2Games}').join(', ');
