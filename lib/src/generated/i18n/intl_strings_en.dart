@@ -99,4 +99,33 @@ class IntlStringsEn extends IntlStrings {
 
   @override
   String get newMatchBackendError => 'An error occurred while creating the match. Please try again later.';
+
+  @override
+  String get matchTitle => 'Match';
+
+  @override
+  String get matchErrorLoading => 'An error occurred while loading the match. Please try again later.';
+
+  @override
+  String get matchDetailsTitle => 'Match Details';
+
+  @override
+  String get currentGame => 'Current Game';
+
+  @override
+  String get score => 'Score';
+
+  @override
+  String matchPointButton(String teamName) {
+    return '$teamName point';
+  }
+
+  @override
+  String get matchUndoLastPointButton => 'Undo last point';
+
+  @override
+  String get currentSet => 'Current Set';
+
+  @override
+  String get sets => 'Sets';
 }

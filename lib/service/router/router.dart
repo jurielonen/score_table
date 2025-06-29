@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../feature/home/presentation/home_screen.dart';
+import '../../feature/match/presentation/match_screen.dart';
 import '../../feature/new_match/presentation/new_match_screen.dart';
 
 part 'router.g.dart';
@@ -13,6 +14,10 @@ part 'router.g.dart';
       TypedGoRoute<NewMatchScreenRoute>(
         path: NewMatchScreenRoute.path,
         name: NewMatchScreenRoute.name,
+      ),
+      TypedGoRoute<MatchScreenRoute>(
+        path: MatchScreenRoute.path,
+        name: MatchScreenRoute.name,
       )
     ])
 @immutable
@@ -36,5 +41,21 @@ class NewMatchScreenRoute extends GoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const NewMatchScreen();
+  }
+}
+
+@immutable
+class MatchScreenRoute extends GoRouteData {
+  static const String path = '/match/:matchId';
+  static const String name = 'MATCH';
+
+  final String matchId;
+  const MatchScreenRoute({
+    required this.matchId,
+  });
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return MatchScreen(matchId: matchId);
   }
 }
