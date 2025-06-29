@@ -46,5 +46,21 @@
   "player2": "Player 2",
   "player3": "Player 3",
   "player4": "Player 4",
-  "newMatchBackendError": "An error occurred while creating the match. Please try again later."
+  "newMatchBackendError": "An error occurred while creating the match. Please try again later.",
+  "matchTitle": "Match",
+  "matchErrorLoading": "An error occurred while loading the match. Please try again later.",
+  "matchDetailsTitle": "Match Details",
+  "currentGame": "Current Game",
+  "score": "Score",
+  "matchPointButton": "{teamName} point",
+  "@matchPointButton": {
+    "placeholders": {
+      "teamName": {
+        "type": "String"
+      }
+    }
+  },
+  "matchUndoLastPointButton": "Undo last point",
+  "currentSet": "Current Set",
+  "sets": "Sets"
 }

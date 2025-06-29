@@ -260,6 +260,60 @@ abstract class IntlStrings {
   /// In en, this message translates to:
   /// **'An error occurred while creating the match. Please try again later.'**
   String get newMatchBackendError;
+
+  /// No description provided for @matchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match'**
+  String get matchTitle;
+
+  /// No description provided for @matchErrorLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while loading the match. Please try again later.'**
+  String get matchErrorLoading;
+
+  /// No description provided for @matchDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Details'**
+  String get matchDetailsTitle;
+
+  /// No description provided for @currentGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Game'**
+  String get currentGame;
+
+  /// No description provided for @score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get score;
+
+  /// No description provided for @matchPointButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{teamName} point'**
+  String matchPointButton(String teamName);
+
+  /// No description provided for @matchUndoLastPointButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last point'**
+  String get matchUndoLastPointButton;
+
+  /// No description provided for @currentSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Set'**
+  String get currentSet;
+
+  /// No description provided for @sets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get sets;
 }
 
 class _IntlStringsDelegate extends LocalizationsDelegate<IntlStrings> {
