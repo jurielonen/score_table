@@ -21,7 +21,7 @@ part 'router.g.dart';
       )
     ])
 @immutable
-class HomeScreenRoute extends GoRouteData {
+class HomeScreenRoute extends GoRouteData with _$HomeScreenRoute {
   static const String path = '/';
   static const String name = 'HOME';
   const HomeScreenRoute();
@@ -33,7 +33,7 @@ class HomeScreenRoute extends GoRouteData {
 }
 
 @immutable
-class NewMatchScreenRoute extends GoRouteData {
+class NewMatchScreenRoute extends GoRouteData with _$NewMatchScreenRoute {
   static const String path = '/new-match';
   static const String name = 'NEW-MATCH';
   const NewMatchScreenRoute();
@@ -45,7 +45,7 @@ class NewMatchScreenRoute extends GoRouteData {
 }
 
 @immutable
-class MatchScreenRoute extends GoRouteData {
+class MatchScreenRoute extends GoRouteData with _$MatchScreenRoute {
   static const String path = '/match/:matchId';
   static const String name = 'MATCH';
 
