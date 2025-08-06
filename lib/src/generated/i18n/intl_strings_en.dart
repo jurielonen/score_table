@@ -34,7 +34,8 @@ class IntlStringsEn extends IntlStrings {
 
   @override
   String matchDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat('MMM d, yyyy - HH:mm', localeName);
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat('MMM d, yyyy - HH:mm', localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -98,13 +99,15 @@ class IntlStringsEn extends IntlStrings {
   String get player4 => 'Player 4';
 
   @override
-  String get newMatchBackendError => 'An error occurred while creating the match. Please try again later.';
+  String get newMatchBackendError =>
+      'An error occurred while creating the match. Please try again later.';
 
   @override
   String get matchTitle => 'Match';
 
   @override
-  String get matchErrorLoading => 'An error occurred while loading the match. Please try again later.';
+  String get matchErrorLoading =>
+      'An error occurred while loading the match. Please try again later.';
 
   @override
   String get matchDetailsTitle => 'Match Details';
