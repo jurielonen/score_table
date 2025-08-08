@@ -1,8 +1,10 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../game_winner_status.dart';
+import '../setting/count_settings.dart';
+import '../update_score_action.dart';
 import 'game_score.dart';
-import 'game_winner_status.dart';
-import 'update_score_action.dart';
+import 'interface_score.dart';
 
 part 'set_score.freezed.dart';
 part 'set_score.g.dart';
@@ -36,16 +38,20 @@ abstract class SetScore with _$SetScore {
   }
 
   SetScore addPointToMatch(
+    SetCountSettings settings,
     UpdateScoreAction action,
-    bool goldenPoint,
-    int gamesPerSet,
   ) {
     if (status.isComplete) {
       return this;
     }
 
-    final updatedGames = games.addPointToMatch(action, goldenPoint);
-    final setStatus = updatedGames.isComplete(gamesPerSet);
+    final updatedGames = games.addPointToMatch<GameScore>(settings, action) ??
+        [
+          GameScore(
+            actions: [action],
+          )
+        ];
+    final setStatus = updatedGames.isComplete(settings.gamesPerSet);
 
     if (updatedGames
         .every((game) => game.status.isComplete && !setStatus.isComplete)) {
@@ -59,22 +65,21 @@ abstract class SetScore with _$SetScore {
   }
 
   SetScore undoLastPoint(
-    int gamesPerSet,
+    SetCountSettings settings,
   ) {
-    final updatedGames = games.undoLastPoint();
+    final updatedGames = games.undoLastPoint<GameScore>(settings);
 
     return copyWith(
       games: updatedGames,
-      status: updatedGames.isComplete(gamesPerSet),
+      status: updatedGames.isComplete(settings.gamesPerSet),
     );
   }
 }
 
 extension SetScoreListExtension on List<SetScore> {
   List<SetScore> addPointToMatch(
+    SetCountSettings settings,
     UpdateScoreAction action,
-    bool goldenPoint,
-    int gamesPerSet,
   ) {
     if (isEmpty) {
       return [
@@ -92,9 +97,8 @@ extension SetScoreListExtension on List<SetScore> {
 
     final lastSet = setCopy.removeLast();
     final updatedSet = lastSet.addPointToMatch(
+      settings,
       action,
-      goldenPoint,
-      gamesPerSet,
     );
 
     return [
@@ -104,7 +108,7 @@ extension SetScoreListExtension on List<SetScore> {
   }
 
   List<SetScore> undoLastPoint(
-    int gamesPerSet,
+    SetCountSettings settings,
   ) {
     if (isEmpty) return [];
 
@@ -112,10 +116,10 @@ extension SetScoreListExtension on List<SetScore> {
     final lastSet = setCopy.removeLast();
 
     if (lastSet.games.isEmpty) {
-      return setCopy.undoLastPoint(gamesPerSet);
+      return setCopy.undoLastPoint(settings);
     }
 
-    final updatedSet = lastSet.undoLastPoint(gamesPerSet);
+    final updatedSet = lastSet.undoLastPoint(settings);
 
     return [
       ...setCopy,

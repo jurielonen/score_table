@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../model/game_score.dart';
 import '../../../model/match_score.dart';
-import '../../../model/set_score.dart';
+import '../../../model/score/set_score.dart';
 import '../../../src/generated/i18n/intl_strings.dart';
 import '../../../widget/app_container.dart';
-import '../../../widget/match_widget/game_score_tile.dart';
 import '../../../widget/match_widget/score_column.dart';
-import '../../../widget/match_widget/set_score_list.dart';
-import '../../../widget/match_widget/set_score_tile.dart';
+import '../../../widget/match_widget/score_list.dart';
 import '../../../widget/sliver_helpers.dart';
+import 'match_current_scores.dart';
 
 class MatchBody extends ConsumerWidget {
   final MatchScore match;
@@ -25,8 +23,6 @@ class MatchBody extends ConsumerWidget {
     final textTheme = TextTheme.of(context);
     final colorScheme = ColorScheme.of(context);
 
-    final currentGame = match.currentGame;
-    final currentSet = match.currentSet;
     return CustomScrollView(
       slivers: [
         SliverHelpers.sliverHeader(
@@ -34,20 +30,7 @@ class MatchBody extends ConsumerWidget {
           textTheme,
         ),
         descriptionTile(loc, textTheme, colorScheme),
-        if (currentGame != null)
-          currentGameTile(
-            loc,
-            textTheme,
-            colorScheme,
-            currentGame,
-          ),
-        if (currentSet != null)
-          currentSetTile(
-            loc,
-            textTheme,
-            colorScheme,
-            currentSet,
-          ),
+        MatchCurrentScores(match: match),
         SliverHelpers.sliverHeader(
           loc.score,
           textTheme,
@@ -61,7 +44,7 @@ class MatchBody extends ConsumerWidget {
             child: AppContainer.outlined(
               child: ScoreColumn(
                 teamName: loc.sets,
-                points: match.setScores,
+                points: match.counting.scores,
                 textColor: colorScheme.onSurface,
               ),
             ),
@@ -71,7 +54,7 @@ class MatchBody extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(
             vertical: 8.0,
           ),
-          sliver: SliverSetScoreList(
+          sliver: SliverScoreList(
             match: match,
           ),
         ),
@@ -100,52 +83,6 @@ class MatchBody extends ConsumerWidget {
           ),
         ),
       );
-
-  Widget currentGameTile(
-    IntlStrings loc,
-    TextTheme textTheme,
-    ColorScheme colorScheme,
-    GameScore currentGame,
-  ) {
-    return SliverMainAxisGroup(
-      slivers: [
-        SliverHelpers.sliverHeader(
-          loc.currentGame,
-          textTheme,
-        ),
-        SliverToBoxAdapter(
-          child: GameScoreTile(
-            team1: match.team1,
-            team2: match.team2,
-            game: currentGame,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget currentSetTile(
-    IntlStrings loc,
-    TextTheme textTheme,
-    ColorScheme colorScheme,
-    SetScore currentSet,
-  ) {
-    return SliverMainAxisGroup(
-      slivers: [
-        SliverHelpers.sliverHeader(
-          loc.currentSet,
-          textTheme,
-        ),
-        SliverToBoxAdapter(
-          child: SetScoreTile(
-            team1: match.team1,
-            team2: match.team2,
-            set: currentSet,
-          ),
-        ),
-      ],
-    );
-  }
 
   Widget setScoreTile(
     IntlStrings loc,

@@ -28,8 +28,7 @@ extension UpdateScoreActionListExt on List<UpdateScoreAction> {
             previousValue + element.secondTeamScoreUpdate,
       );
 
-  WinnerStatus isComplete(bool goldenPoint, bool isTieBreak) {
-    int scoreToWin = isTieBreak ? 7 : 4;
+  WinnerStatus isComplete(int scoreToWin, bool goldenPoint) {
     if ((firstTeamScore >= scoreToWin || secondTeamScore >= scoreToWin) &&
         ((firstTeamScore - secondTeamScore).abs() >= (goldenPoint ? 1 : 2))) {
       return firstTeamScore > secondTeamScore

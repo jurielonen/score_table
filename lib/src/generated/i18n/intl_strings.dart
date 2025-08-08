@@ -61,7 +61,8 @@ import 'intl_strings_en.dart';
 /// be consistent with the languages listed in the IntlStrings.supportedLocales
 /// property.
 abstract class IntlStrings {
-  IntlStrings(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  IntlStrings(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -69,7 +70,8 @@ abstract class IntlStrings {
     return Localizations.of<IntlStrings>(context, IntlStrings)!;
   }
 
-  static const LocalizationsDelegate<IntlStrings> delegate = _IntlStringsDelegate();
+  static const LocalizationsDelegate<IntlStrings> delegate =
+      _IntlStringsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -81,7 +83,8 @@ abstract class IntlStrings {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -89,9 +92,7 @@ abstract class IntlStrings {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// No description provided for @appName.
   ///
@@ -182,6 +183,12 @@ abstract class IntlStrings {
   /// In en, this message translates to:
   /// **'Players'**
   String get newMatchPlayers;
+
+  /// No description provided for @newMatchPointCountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Point count'**
+  String get newMatchPointCountTitle;
 
   /// No description provided for @newMatchStartMatchButton.
   ///
@@ -314,6 +321,78 @@ abstract class IntlStrings {
   /// In en, this message translates to:
   /// **'Sets'**
   String get sets;
+
+  /// No description provided for @americano.
+  ///
+  /// In en, this message translates to:
+  /// **'Americano'**
+  String get americano;
+
+  /// No description provided for @points.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get points;
+
+  /// No description provided for @setNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {number}'**
+  String setNumber(int number);
+
+  /// No description provided for @gameNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Game {number}'**
+  String gameNumber(int number);
+
+  /// No description provided for @noCurrentScores.
+  ///
+  /// In en, this message translates to:
+  /// **'No active scores'**
+  String get noCurrentScores;
+
+  /// No description provided for @newMatchNumberOfGamesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of Games'**
+  String get newMatchNumberOfGamesTitle;
+
+  /// No description provided for @newMatchPointsPerGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Points per Game'**
+  String get newMatchPointsPerGameTitle;
+
+  /// No description provided for @newMatchNumberOfSetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of Sets'**
+  String get newMatchNumberOfSetsTitle;
+
+  /// No description provided for @newMatchGamesPerSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Games per Set'**
+  String get newMatchGamesPerSetTitle;
+
+  /// No description provided for @newMatchFinalSetTiebreakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Set Tiebreak'**
+  String get newMatchFinalSetTiebreakTitle;
+
+  /// No description provided for @newMatchTiebreakPointsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiebreak Points'**
+  String get newMatchTiebreakPointsTitle;
+
+  /// No description provided for @newMatchGoldenPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Point'**
+  String get newMatchGoldenPointTitle;
 }
 
 class _IntlStringsDelegate extends LocalizationsDelegate<IntlStrings> {
@@ -325,24 +404,23 @@ class _IntlStringsDelegate extends LocalizationsDelegate<IntlStrings> {
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_IntlStringsDelegate old) => false;
 }
 
 IntlStrings lookupIntlStrings(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return IntlStringsEn();
+    case 'en':
+      return IntlStringsEn();
   }
 
   throw FlutterError(
-    'IntlStrings.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
-  );
+      'IntlStrings.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

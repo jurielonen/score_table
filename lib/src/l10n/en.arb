@@ -34,6 +34,7 @@
   "newMatchSportTitle": "Sport",
   "newMatchTypeTitle": "Type",
   "newMatchPlayers": "Players",
+  "newMatchPointCountTitle": "Point count",
   "newMatchStartMatchButton": "Start Match",
   "padel": "Padel",
   "tennis": "Tennis",
@@ -62,5 +63,31 @@
   },
   "matchUndoLastPointButton": "Undo last point",
   "currentSet": "Current Set",
-  "sets": "Sets"
+  "sets": "Sets",
+  "americano": "Americano",
+  "points": "Points",
+  "setNumber": "Set {number}",
+  "@setNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "gameNumber": "Game {number}",
+  "@gameNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "noCurrentScores": "No active scores",
+  "newMatchNumberOfGamesTitle": "Number of Games",
+  "newMatchPointsPerGameTitle": "Points per Game",
+  "newMatchNumberOfSetsTitle": "Number of Sets",
+  "newMatchGamesPerSetTitle": "Games per Set",
+  "newMatchFinalSetTiebreakTitle": "Final Set Tiebreak",
+  "newMatchTiebreakPointsTitle": "Tiebreak Points",
+  "newMatchGoldenPointTitle": "Golden Point"
 }

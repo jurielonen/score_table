@@ -14,4 +14,17 @@ class SliverHelpers {
           ),
         ),
       );
+
+  static Widget sliverAnimatedSwitcher(Widget child) => SliverToBoxAdapter(
+        child: AnimatedSwitcher(
+          duration: Durations.medium2,
+          layoutBuilder: (currentChild, previousChildren) => Stack(
+            children: <Widget>[
+              ...previousChildren,
+              if (currentChild != null) currentChild,
+            ],
+          ),
+          child: child,
+        ),
+      );
 }

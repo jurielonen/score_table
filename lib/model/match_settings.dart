@@ -5,20 +5,30 @@ import 'match_enums.dart';
 part 'match_settings.freezed.dart';
 part 'match_settings.g.dart';
 
-/// Match settings for a Padel match
+abstract class IMatchSettings {
+  final MatchSport sport;
+  final MatchType type;
+  final MatchPointCount pointCount;
+
+  const IMatchSettings.settings({
+    required this.sport,
+    required this.type,
+    required this.pointCount,
+  });
+}
+
 @freezed
-abstract class MatchSettings with _$MatchSettings {
+abstract class MatchSettings extends IMatchSettings with _$MatchSettings {
+  const MatchSettings._({
+    required super.sport,
+    required super.type,
+    required super.pointCount,
+  }) : super.settings();
+
   const factory MatchSettings({
     required MatchSport sport,
     required MatchType type,
-    @Default(3) int numberOfSets,
-    @Default(6) int gamesPerSet,
-    // Whether the final set is a tiebreak
-    @Default(true) bool finalSetTiebreak,
-    // Points needed to win a tiebreak (usually 7)
-    @Default(7) int tiebreakPoints,
-    // Whether to use golden point (no advantage)
-    @Default(false) bool goldenPoint,
+    required MatchPointCount pointCount,
   }) = _MatchSettings;
 
   factory MatchSettings.fromJson(Map<String, dynamic> json) =>
