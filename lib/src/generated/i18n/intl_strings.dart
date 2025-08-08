@@ -333,6 +333,66 @@ abstract class IntlStrings {
   /// In en, this message translates to:
   /// **'Points'**
   String get points;
+
+  /// No description provided for @setNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {number}'**
+  String setNumber(int number);
+
+  /// No description provided for @gameNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Game {number}'**
+  String gameNumber(int number);
+
+  /// No description provided for @noCurrentScores.
+  ///
+  /// In en, this message translates to:
+  /// **'No active scores'**
+  String get noCurrentScores;
+
+  /// No description provided for @newMatchNumberOfGamesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of Games'**
+  String get newMatchNumberOfGamesTitle;
+
+  /// No description provided for @newMatchPointsPerGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Points per Game'**
+  String get newMatchPointsPerGameTitle;
+
+  /// No description provided for @newMatchNumberOfSetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of Sets'**
+  String get newMatchNumberOfSetsTitle;
+
+  /// No description provided for @newMatchGamesPerSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Games per Set'**
+  String get newMatchGamesPerSetTitle;
+
+  /// No description provided for @newMatchFinalSetTiebreakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Set Tiebreak'**
+  String get newMatchFinalSetTiebreakTitle;
+
+  /// No description provided for @newMatchTiebreakPointsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiebreak Points'**
+  String get newMatchTiebreakPointsTitle;
+
+  /// No description provided for @newMatchGoldenPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Point'**
+  String get newMatchGoldenPointTitle;
 }
 
 class _IntlStringsDelegate extends LocalizationsDelegate<IntlStrings> {

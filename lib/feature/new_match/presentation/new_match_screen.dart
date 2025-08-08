@@ -12,6 +12,7 @@ import '../../../widget/custom_choice_chip.dart';
 import '../../../widget/error_box.dart';
 import '../../../widget/sliver_helpers.dart';
 import '../data/new_match_controller.dart';
+import 'count_settings_form.dart';
 
 class NewMatchScreen extends ConsumerStatefulWidget {
   const NewMatchScreen({super.key});
@@ -24,11 +25,14 @@ class _NewMatchScreenState extends ConsumerState<NewMatchScreen> {
   final _formKey = GlobalKey<FormBuilderState>();
   final _typeName = 'type';
   final _sportName = 'sport';
+  final _pointCountName = 'pointCount';
 
   @override
   Widget build(BuildContext context) {
     final loc = IntlStrings.of(context);
     final type = _formKey.currentState?.fields[_typeName]?.value as MatchType?;
+    final pointCount = _formKey.currentState?.fields[_pointCountName]?.value
+        as MatchPointCount?;
     final textTheme = TextTheme.of(context);
 
     final controller = ref.watch(newMatchControllerProvider);
@@ -57,6 +61,9 @@ class _NewMatchScreenState extends ConsumerState<NewMatchScreen> {
           slivers: [
             SliverHelpers.sliverHeader(loc.newMatchSportTitle, textTheme),
             buildChoiceChipForm(_sportName, MatchSport.values),
+            SliverHelpers.sliverHeader(loc.newMatchPointCountTitle, textTheme),
+            buildChoiceChipForm(_pointCountName, MatchPointCount.values),
+            buildPointCountForm(pointCount),
             SliverHelpers.sliverHeader(loc.newMatchTypeTitle, textTheme),
             buildChoiceChipForm(_typeName, MatchType.values),
             buildPlayerForms(type),
@@ -169,21 +176,12 @@ class _NewMatchScreenState extends ConsumerState<NewMatchScreen> {
       ));
     }
 
-    return SliverToBoxAdapter(
-      child: AnimatedSwitcher(
-        duration: Durations.medium2,
-        layoutBuilder: (currentChild, previousChildren) => Stack(
-          children: <Widget>[
-            ...previousChildren,
-            if (currentChild != null) currentChild,
-          ],
-        ),
-        child: Column(
-          key: ValueKey(type),
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: children,
-        ),
+    return SliverHelpers.sliverAnimatedSwitcher(
+      Column(
+        key: ValueKey(type),
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children,
       ),
     );
   }
@@ -215,6 +213,23 @@ class _NewMatchScreenState extends ConsumerState<NewMatchScreen> {
           labelStyle: textTheme.bodyMedium,
         ),
       ),
+    );
+  }
+
+  Widget buildPointCountForm(
+    MatchPointCount? countType,
+  ) {
+    Widget child = switch (countType) {
+      null => SizedBox.shrink(),
+      _ => CountSettingsForm(countType: countType)
+    };
+
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(
+        vertical: 8.0,
+        horizontal: 16.0,
+      ),
+      sliver: SliverHelpers.sliverAnimatedSwitcher(child),
     );
   }
 }
