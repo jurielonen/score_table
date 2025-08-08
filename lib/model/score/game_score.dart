@@ -1,15 +1,21 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'game_winner_status.dart';
-import 'update_score_action.dart';
+import '../game_winner_status.dart';
+import '../setting/count_settings.dart';
+import '../update_score_action.dart';
+import 'interface_score.dart';
 
 part 'game_score.freezed.dart';
 part 'game_score.g.dart';
 
 /// Represents the score of a game within a set in a Padel match
 @Freezed(toJson: true)
-abstract class GameScore with _$GameScore {
-  const GameScore._();
+abstract class GameScore extends IScore with _$GameScore {
+  const GameScore._({
+    required super.actions,
+    super.status,
+    super.isTiebreak,
+  }) : super.create();
 
   const factory GameScore({
     @Default([]) List<UpdateScoreAction> actions,
@@ -20,10 +26,15 @@ abstract class GameScore with _$GameScore {
   factory GameScore.fromJson(Map<String, dynamic> json) =>
       _$GameScoreFromJson(json);
 
+  // needed for the freezed generator to work correctly
+  List<UpdateScoreAction> get _actions => actions;
+
+  @override
   String getTeam1PointsDisplay() {
     return _pointsToDisplay(actions.firstTeamScore, actions.secondTeamScore);
   }
 
+  @override
   String getTeam2PointsDisplay() {
     return _pointsToDisplay(actions.secondTeamScore, actions.firstTeamScore);
   }
@@ -54,7 +65,8 @@ abstract class GameScore with _$GameScore {
     }
   }
 
-  GameScore addPoint(UpdateScoreAction action, bool goldenPoint) {
+  @override
+  GameScore addPoint(SetCountSettings settings, UpdateScoreAction action) {
     if (status != WinnerStatus.none) {
       return this;
     }
@@ -63,13 +75,14 @@ abstract class GameScore with _$GameScore {
     return copyWith(
       actions: newActions,
       status: newActions.isComplete(
-        goldenPoint,
-        isTiebreak,
+        isTiebreak ? settings.tiebreakPoints : 4,
+        settings.goldenPoint,
       ),
     );
   }
 
-  GameScore undoLastPoint() {
+  @override
+  GameScore undoLastPoint(SetCountSettings settings) {
     if (actions.isEmpty) {
       return this; // No actions to undo
     }
@@ -80,62 +93,23 @@ abstract class GameScore with _$GameScore {
     return copyWith(
       actions: updatedActions,
       status: updatedActions.isComplete(
-        false, // Golden point is not relevant for undo
-        isTiebreak,
+        isTiebreak ? settings.tiebreakPoints : 4,
+        settings.goldenPoint,
       ),
+    );
+  }
+
+  @override
+  WinnerStatus isComplete(SetCountSettings settings) {
+    return actions.isComplete(
+      isTiebreak ? settings.tiebreakPoints : 4,
+      settings.goldenPoint,
     );
   }
 }
 
 extension GameScoreListExtension on List<GameScore> {
-  List<GameScore> addPointToMatch(UpdateScoreAction action, bool goldenPoint) {
-    if (isEmpty) {
-      return [
-        GameScore(
-          actions: [action],
-        )
-      ];
-    }
-
-    List<GameScore> gamesCopy = List<GameScore>.from(this);
-
-    final lastGame = gamesCopy.removeLast();
-    final updatedGame = lastGame.addPoint(action, goldenPoint);
-    return [
-      ...gamesCopy,
-      updatedGame,
-    ];
-  }
-
-  List<GameScore> undoLastPoint() {
-    if (isEmpty) return [];
-
-    List<GameScore> gamesCopy = List<GameScore>.from(this);
-    final lastGame = gamesCopy.removeLast();
-
-    if (lastGame.actions.isEmpty) {
-      return gamesCopy.undoLastPoint(); // No actions to undo
-    }
-
-    return [
-      ...gamesCopy,
-      lastGame.undoLastPoint(),
-    ];
-  }
-
-  int get team1GameWins {
-    return where((element) => element.status.isTeam1).length;
-  }
-
-  int get team2GameWins {
-    return where((element) => element.status.isTeam2).length;
-  }
-
-  bool get hasTiebreak {
-    return any((element) => element.isTiebreak);
-  }
-
-  WinnerStatus isComplete(int gamesPerSet) {
+  WinnerStatus gameScoresIsComplete(int gamesPerSet) {
     if ((team1GameWins >= gamesPerSet || team2GameWins >= gamesPerSet) &&
         (team1GameWins - team2GameWins).abs() >= 2) {
       return team1GameWins > team2GameWins

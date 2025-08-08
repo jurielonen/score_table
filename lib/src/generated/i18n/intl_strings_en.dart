@@ -62,6 +62,9 @@ class IntlStringsEn extends IntlStrings {
   String get newMatchPlayers => 'Players';
 
   @override
+  String get newMatchPointCountTitle => 'Point count';
+
+  @override
   String get newMatchStartMatchButton => 'Start Match';
 
   @override
@@ -130,4 +133,10 @@ class IntlStringsEn extends IntlStrings {
 
   @override
   String get sets => 'Sets';
+
+  @override
+  String get americano => 'Americano';
+
+  @override
+  String get points => 'Points';
 }

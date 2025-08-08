@@ -184,6 +184,12 @@ abstract class IntlStrings {
   /// **'Players'**
   String get newMatchPlayers;
 
+  /// No description provided for @newMatchPointCountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Point count'**
+  String get newMatchPointCountTitle;
+
   /// No description provided for @newMatchStartMatchButton.
   ///
   /// In en, this message translates to:
@@ -315,6 +321,18 @@ abstract class IntlStrings {
   /// In en, this message translates to:
   /// **'Sets'**
   String get sets;
+
+  /// No description provided for @americano.
+  ///
+  /// In en, this message translates to:
+  /// **'Americano'**
+  String get americano;
+
+  /// No description provided for @points.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get points;
 }
 
 class _IntlStringsDelegate extends LocalizationsDelegate<IntlStrings> {
