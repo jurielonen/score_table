@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
-import '../../model/game_score.dart';
+import '../../model/score/interface_score.dart';
 import '../../model/team.dart';
 import '../app_container.dart';
 import 'score_column.dart';
 
 class GameScoreTile extends StatelessWidget {
   final Team team1, team2;
-  final GameScore game;
+  final IScore score;
   const GameScoreTile({
     super.key,
     required this.team1,
     required this.team2,
-    required this.game,
+    required this.score,
   });
 
   @override
@@ -28,7 +28,7 @@ class GameScoreTile extends StatelessWidget {
             child: AppContainer.primary(
               child: ScoreColumn(
                 teamName: team1.displayName,
-                points: game.getTeam1PointsDisplay(),
+                points: score.getTeam1PointsDisplay(),
                 textColor: colorScheme.onPrimaryContainer,
               ),
             ),
@@ -37,7 +37,7 @@ class GameScoreTile extends StatelessWidget {
             child: AppContainer.secondary(
               child: ScoreColumn(
                 teamName: team2.displayName,
-                points: game.getTeam2PointsDisplay(),
+                points: score.getTeam2PointsDisplay(),
                 textColor: colorScheme.onSecondaryContainer,
               ),
             ),

@@ -17,6 +17,8 @@ enum MatchSport implements ChipItem {
         tennis => loc.tennis,
         badminton => loc.badminton,
       };
+
+  bool get showsMatchPointCount => [padel, tennis].contains(this);
 }
 
 enum MatchType implements ChipItem {
@@ -68,5 +70,36 @@ enum MatchType implements ChipItem {
   int get teamSize => switch (this) {
         singles => 1,
         doubles => 2,
+      };
+}
+
+enum MatchPointCount implements ChipItem {
+  points,
+  americano,
+  sets;
+
+  @override
+  Widget getChip(IntlStrings loc) => Text(getTooltip(loc));
+
+  @override
+  String getTooltip(IntlStrings loc) => switch (this) {
+        points => loc.points,
+        americano => loc.americano,
+        sets => loc.sets,
+      };
+
+  List<String> get countFormKeys => switch (this) {
+        points || americano => [
+            'numberOfGames',
+            'pointsPerGame',
+            'goldenPoint',
+          ],
+        sets => [
+            'numberOfSets',
+            'gamesPerSet',
+            'finalSetTiebreak',
+            'tiebreakPoints',
+            'goldenPoint',
+          ],
       };
 }

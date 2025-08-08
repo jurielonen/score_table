@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../model/set_score.dart';
+import '../../model/score/set_score.dart';
 import '../../model/team.dart';
 import '../app_container.dart';
 import 'score_column.dart';
