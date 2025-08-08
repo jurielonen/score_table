@@ -88,18 +88,42 @@ enum MatchPointCount implements ChipItem {
         sets => loc.sets,
       };
 
-  List<String> get countFormKeys => switch (this) {
-        points || americano => [
-            'numberOfGames',
-            'pointsPerGame',
-            'goldenPoint',
-          ],
-        sets => [
-            'numberOfSets',
-            'gamesPerSet',
-            'finalSetTiebreak',
-            'tiebreakPoints',
-            'goldenPoint',
-          ],
+  List<PointSettingsType> get countFormKeys => switch (this) {
+        points || americano => PointSettingsType.pointSettings,
+        sets => PointSettingsType.setSettings,
+      };
+}
+
+enum PointSettingsType {
+  numberOfGames,
+  pointsPerGame,
+  numberOfSets,
+  gamesPerSet,
+  finalSetTiebreak,
+  tiebreakPoints,
+  goldenPoint;
+
+  static List<PointSettingsType> get pointSettings => [
+        pointsPerGame,
+        numberOfGames,
+        goldenPoint,
+      ];
+
+  static List<PointSettingsType> get setSettings => [
+        gamesPerSet,
+        numberOfSets,
+        finalSetTiebreak,
+        tiebreakPoints,
+        goldenPoint,
+      ];
+
+  String getTitle(IntlStrings loc) => switch (this) {
+        numberOfGames => loc.newMatchNumberOfGamesTitle,
+        pointsPerGame => loc.newMatchPointsPerGameTitle,
+        numberOfSets => loc.newMatchNumberOfSetsTitle,
+        gamesPerSet => loc.newMatchGamesPerSetTitle,
+        finalSetTiebreak => loc.newMatchFinalSetTiebreakTitle,
+        tiebreakPoints => loc.newMatchTiebreakPointsTitle,
+        goldenPoint => loc.newMatchGoldenPointTitle,
       };
 }

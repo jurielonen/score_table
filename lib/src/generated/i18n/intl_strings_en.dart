@@ -139,4 +139,38 @@ class IntlStringsEn extends IntlStrings {
 
   @override
   String get points => 'Points';
+
+  @override
+  String setNumber(int number) {
+    return 'Set $number';
+  }
+
+  @override
+  String gameNumber(int number) {
+    return 'Game $number';
+  }
+
+  @override
+  String get noCurrentScores => 'No active scores';
+
+  @override
+  String get newMatchNumberOfGamesTitle => 'Number of Games';
+
+  @override
+  String get newMatchPointsPerGameTitle => 'Points per Game';
+
+  @override
+  String get newMatchNumberOfSetsTitle => 'Number of Sets';
+
+  @override
+  String get newMatchGamesPerSetTitle => 'Games per Set';
+
+  @override
+  String get newMatchFinalSetTiebreakTitle => 'Final Set Tiebreak';
+
+  @override
+  String get newMatchTiebreakPointsTitle => 'Tiebreak Points';
+
+  @override
+  String get newMatchGoldenPointTitle => 'Golden Point';
 }
