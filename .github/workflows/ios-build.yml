@@ -1,0 +1,32 @@
+name: iOS build
+
+on: push
+
+jobs:
+  ios_build:
+    name: Build ios application
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v5.0.0
+
+      - name: Install FVM
+        uses: kuhnroyal/flutter-fvm-config-action/setup@v3.1
+
+      - name: Flutter version
+        run: fvm flutter --version
+
+      - name: Flutter clean
+        run: fvm flutter clean
+
+      - name: Flutter pub get
+        run: fvm flutter pub get
+
+      - name: Generate localization files
+        run: fvm flutter gen-l10n
+
+      - name: Generate code
+        run: fvm dart run build_runner build --delete-conflicting-outputs
+
+      - name: Build iOS application
+        run: fvm flutter build ios --release --no-codesign
