@@ -3,8 +3,6 @@ description: "Initializes Flutter repo"
 runs:
   using: "composite"
   steps:
-    - name: Checkout repository code
-      uses: actions/checkout@v5.0.0
     - name: Install FVM
       uses: kuhnroyal/flutter-fvm-config-action/setup@v3.1
 
