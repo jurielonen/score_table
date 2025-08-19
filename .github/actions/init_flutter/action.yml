@@ -5,21 +5,25 @@ runs:
   steps:
     - name: Checkout repository code
       uses: actions/checkout@v5.0.0
-
     - name: Install FVM
       uses: kuhnroyal/flutter-fvm-config-action/setup@v3.1
 
     - name: Flutter version
+      shell: bash
       run: flutter --version
 
     - name: Flutter clean
+      shell: bash
       run: flutter clean
 
     - name: Flutter pub get
+      shell: bash
       run: flutter pub get
 
     - name: Generate localization files
+      shell: bash
       run: flutter gen-l10n
 
     - name: Generate code
+      shell: bash
       run: dart run build_runner build --delete-conflicting-outputs

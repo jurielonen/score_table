@@ -4,10 +4,13 @@ runs:
   using: "composite"
   steps:
     - name: Select xcode
+      shell: bash
       run: sudo xcode-select -s "/Applications/Xcode_16.4.app/Contents/Developer"
 
     - name: Log Selected XCode version
+      shell: bash
       run: xcode-select -p && xcodebuild -version
 
     - name: Build iOS application
+      shell: bash
       run: flutter build ios --release --no-codesign
