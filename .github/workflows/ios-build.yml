@@ -8,6 +8,6 @@ jobs:
     runs-on: macos-15
     steps:
       - name: Initialize Flutter
-        uses: ./.github/init_flutter/actions
+        uses: ./.github/actions/init_flutter
       - name: Build iOS
-        uses: ./.github/build_ios/actions
+        uses: ./.github/actions/build_ios
