@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../extension/async_value_extension.dart';
 import '../../../model/match_score.dart';
 import '../../../service/router/router.dart';
+import '../../../service/watch_os_communication/watch_os_communication_service.dart';
 import '../../../src/generated/i18n/intl_strings.dart';
 import '../../../widget/match_widget/match_list_tile.dart';
 import '../../../widget/sliver_helpers.dart';
@@ -43,6 +44,24 @@ class HomeScreen extends ConsumerWidget {
       ),
       body: CustomScrollView(
         slivers: [
+          SliverToBoxAdapter(
+            child: ElevatedButton(
+                onPressed: () => WatchOSCommunicationService.instance
+                    .sendMessageToWatch({'dsa': 'asd'}),
+                child: Text('Send message to watch')),
+          ),
+          SliverToBoxAdapter(
+            child: ElevatedButton(
+                onPressed: () =>
+                    WatchOSCommunicationService.instance.isWatchReachable(),
+                child: Text('Is watch reachable')),
+          ),
+          SliverToBoxAdapter(
+            child: ElevatedButton(
+                onPressed: () =>
+                    WatchOSCommunicationService.instance.getWatchInfo(),
+                child: Text('Get watch info')),
+          ),
           SliverHelpers.sliverHeader(loc.currentMatch, textTheme),
           buildCurrentMatch(currentMatchAsync, loc, textTheme),
           SliverHelpers.sliverHeader(loc.recentMatches, textTheme),
