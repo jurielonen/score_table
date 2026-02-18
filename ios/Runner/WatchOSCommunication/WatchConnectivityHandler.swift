@@ -127,6 +127,24 @@ class WatchConnectivityHandler: NSObject, WCSessionDelegate {
         channel.invokeMethod("receivedMessageFromWatch", arguments: message)
     }
     
+    /// Handles the receipt of a message from the WatchOS app with a reply handler.
+    /// Use this to support request/response flows from the watch (e.g., fetching match data).
+    func session(_ session: WCSession, didReceiveMessage message: [String : Any], replyHandler: @escaping ([String : Any]) -> Void) {
+        print("Received message with reply from Watch: \(message)")
+        
+        guard let action = message["action"] as? String else {
+            replyHandler(["error": "Missing 'action'"])
+            return
+        }
+        
+        switch action {
+        case "getMatch":
+            // Ask Flutter side for the current match; reply back to the watch.
+            fetchMatchFromFlutter(replyHandler: replyHandler)
+        default:
+            replyHandler(["error": "Unknown action '\(action)'"])
+        }
+    }
     
     /// Called when the reachability of the paired device changes.
     /// Can be used to update UI or handle connectivity changes as needed.
@@ -182,5 +200,33 @@ class WatchConnectivityHandler: NSObject, WCSessionDelegate {
         let isInstalled = WCSession.default.isWatchAppInstalled
         let isReachable = WCSession.default.isReachable
         return ["isInstalled": isInstalled, "isReachable": isReachable]
+    }
+}
+
+// MARK: - Private
+private extension WatchConnectivityHandler {
+    /// Ask Flutter for the current match and reply to the watch.
+    /// Expects the Flutter side to return a dictionary like:
+    /// ["homeTeam": String, "awayTeam": String, "homeScore": Int, "awayScore": Int, "status": String?]
+    func fetchMatchFromFlutter(replyHandler: @escaping ([String: Any]) -> Void) {
+        guard let channel = channel else {
+            replyHandler(["error": "Flutter MethodChannel not set"])
+            return
+        }
+        
+        // Flutter engine APIs are safest on the main thread.
+        DispatchQueue.main.async {
+            channel.invokeMethod("getMatch", arguments: nil) { result in
+                if let error = result as? FlutterError {
+                    replyHandler(["error": error.message ?? "FlutterError"])
+                } else if result is NSNull {
+                    replyHandler(["error": "No match available"])
+                } else if let matchDict = result as? [String: Any] {
+                    replyHandler(["match": matchDict])
+                } else {
+                    replyHandler(["error": "Invalid match payload from Flutter"])
+                }
+            }
+        }
     }
 }

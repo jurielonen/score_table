@@ -59,9 +59,32 @@ class WatchOSCommunicationService {
   }
 
   Future<Map<String, dynamic>?> _handleMethodCall(MethodCall call) async {
-    print('Received method call: ${call.method}');
+    print('Received method call: ${call.method} ${call.arguments}');
 
     try {
+      if (call.method == 'getMatch') {
+        return {
+          'homeTeam': {
+            'id': '1',
+            'name': 'team1 - Juri',
+            'players': [
+              {'id': '1', 'name': 'Juri'}
+            ]
+          },
+          'awayTeam': {
+            'id': '2',
+            'name': 'team2 - Joni',
+            'players': [
+              {'id': '2', 'name': 'Joni'}
+            ]
+          },
+          'homeScore': 4,
+          'awayScore': 2,
+          'status': 'none',
+        };
+      } else if (call.method == 'updateMatch') {
+        print('UPDATE MATCH');
+      }
       // Make sure that the arguments are not null and are of the correct type.
       if (call.arguments == null || call.arguments is! Map) {
         print('Received method call with null arguments');

@@ -9,9 +9,19 @@ import SwiftUI
 
 @main
 struct ScoreTable_Watch_AppApp: App {
+    @StateObject private var viewModel = LoadingViewModel()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Group {
+                switch connectionVM.connectionStatus {
+                case .connected:
+                    MatchLoaderView()
+                default:
+                    CheckConnectionView()
+                }
+            }
+            .environmentObject(connectionVM)
         }
     }
 }
